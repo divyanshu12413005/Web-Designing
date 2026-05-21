@@ -1,0 +1,82 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.progress-bar {
+    height: 10px;
+    background: #ddd;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+#progress {
+    height: 100%;
+    width: 0%;
+    background: #4caf50;
+    border-radius: 5px;
+}
+
+#timer {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-weight: bold;
+}
+
+.option {
+    display: block;
+    margin: 8px 0;
+}
+
+.correct {
+    color: green;
+}
+
+.wrong {
+    color: red;
+}
+
+button {
+    padding: 10px;
+    width: 100%;
+    margin-top: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* 🌙 Dark Mode */
+.dark {
+    background: #121212;
+    color: white;
+}
+
+.dark .container {
+    background: #1e1e1e;
+}
+
+.dark button {
+    background: #333;
+    color: white;
+}
+.dark .progress-bar {
+    background: #333;
+}

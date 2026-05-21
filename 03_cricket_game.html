@@ -1,0 +1,155 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+   <title>Cricket Game</title>
+   <style>
+    body{
+        text-align: center;
+    }
+   </style>
+</head>
+<body>
+    <h1>Bat Ball Stump Game</h1>
+    <button onclick="
+    console.log('You have chosen Bat');
+    //this will generate random number between 0 and 3
+    let randomNumber=Math.random()*3;
+    let computerChoice;
+    if(randomNumber>0 && randomNumber<=1){
+     computerChoice='Bat';
+    console.log('Computer choice is Bat');
+    }
+     else if(randomNumber>1 && randomNumber<=2){
+      computerChoice='Ball';
+      console.log('Computer choice is Ball');
+     }
+     else{
+      computerChoice='Stump';
+      console.log('Computer choice is Stump');
+     }
+    if (computerChoice==='Ball'){
+    console.log('User won');
+    }
+    else if(computerChoice=='Bat'){
+    console.log(`It's a tie`);
+    }
+    else{
+    console.log('Computer won');
+    }
+
+    ">Bat</button>
+    
+    
+    <button>Ball</button>
+    <button>Stump</button>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Cricket Game</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            padding: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        button {
+            padding: 12px 24px;
+            margin: 10px;
+            font-size: 18px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 30px;
+            background-color: #2ecc71;
+            color: white;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bat Ball Stump Game</h1>
+    
+    <div class="notification" id="notification"></div>
+    
+    <button onclick="playGame('Bat')">Bat</button>
+    <button onclick="playGame('Ball')">Ball</button>
+    <button onclick="playGame('Stump')">Stump</button>
+
+    <script>
+        function playGame(userChoice) {
+            // Generate computer's choice
+            let randomNumber = Math.random() * 3;
+            let computerChoice;
+            
+            if (randomNumber > 0 && randomNumber <= 1) {
+                computerChoice = 'Bat';
+            } 
+            else if (randomNumber > 1 && randomNumber <= 2) {
+                computerChoice = 'Ball';
+            } 
+            else {
+                computerChoice = 'Stump';
+            }
+            
+            // Determine the winner
+            let result;
+            if (computerChoice === 'Ball' && userChoice === 'Bat') {
+                result = 'You won! Bat beats Ball';
+            } 
+            else if (computerChoice === 'Stump' && userChoice === 'Ball') {
+                result = 'You won! Ball beats Stump';
+            } 
+            else if (computerChoice === 'Bat' && userChoice === 'Stump') {
+                result = 'You won! Stump beats Bat';
+            } 
+            else if (computerChoice === userChoice) {
+                result = `It's a tie! Both chose ${userChoice}`;
+            } 
+            else {
+                result = `Computer won! ${computerChoice} beats ${userChoice}`;
+            }
+            
+            // Show notification
+            showNotification(`You chose ${userChoice}, Computer chose ${computerChoice}. ${result}`);
+            
+            // Log to console
+            console.log(`User: ${userChoice}, Computer: ${computerChoice}, Result: ${result}`);
+        }
+        
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.display = 'block';
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

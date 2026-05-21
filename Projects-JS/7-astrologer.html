@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astrology Insights</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px 40px;
+            border-radius: 12px;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #ffd369;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        label {
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        input {
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            background-color: #f2f2f2;
+            color: #000;
+        }
+
+        input[type="submit"] {
+            margin-top: 15px;
+            background: #ffd369;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #ffb703;
+            transform: scale(1.03);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 16px;
+            min-height: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Astrology Insights</h1>
+
+        <form id="astroForm">
+            <label for="name">First Name:</label>
+            <input type="text" id="name" required>
+
+            <label for="surname">Surname:</label>
+            <input type="text" id="surname" required>
+
+            <label for="day">Date of Birth (Day):</label>
+            <input type="number" id="day" min="1" max="31" required>
+
+            <label for="month">Month:</label>
+            <input type="number" id="month" min="1" max="12" required>
+
+            <label for="year">Year:</label>
+            <input type="number" id="year" min="1900" max="2025" required>
+
+            <input type="submit" value="Get Insights">
+        </form>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script src="7-astrologer.js"></script>
+</body>
+</html>
